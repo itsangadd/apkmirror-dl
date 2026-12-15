@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Download Fruit Ninja 1.6.1
-        uses: Kingsman44/gh-apkmirror-dl@v2
+        uses: Kingsman44/gh-apkmirror-dl@main
         id: download
         with:
           org: 'halfbrick-studios'
