@@ -1,0 +1,39 @@
+
+name: Download Fruit Ninja 1.6.1
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Fruit Ninja 1.6.1
+        uses: Kingsman44/gh-apkmirror-dl@v2
+        id: download
+        with:
+          org: 'halfbrick-studios'
+          repo: 'fruit-ninja-free'
+          versionPattern: '^1\.6\.1$'
+          includePrerelease: false
+          bundle: false
+          overwrite: true
+
+      - name: Display Download Information
+        run: |
+          echo "Downloaded: ${{ steps.download.outputs.filename }}"
+          echo "Version: ${{ steps.download.outputs.version }}"
+          echo "Architecture: ${{ steps.download.outputs.arch }}"
+          echo "DPI: ${{ steps.download.outputs.dpi }}"
+          echo "Signature: ${{ steps.download.outputs.signature }}"
+          echo "Date: ${{ steps.download.outputs.date }}"
+          echo "Minimum SDK: ${{ steps.download.outputs.minSdk }}"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fruit-ninja-1.6.1
+          path: '*.apk'
+          if-no-files-found: error
+          retention-days: 7
