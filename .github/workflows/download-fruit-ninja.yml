@@ -15,22 +15,20 @@ jobs:
         with:
           org: 'halfbrick-studios'
           repo: 'fruit-ninja-free'
-          versionPattern: '^1\.6\.1$'
+          version: '1.6.1'
           includePrerelease: false
           bundle: false
           overwrite: true
+          filename: 'fruit-ninja-1.6.1.apk'
 
       - name: Display Download Information
         run: |
-          echo "Downloaded: ${{ steps.download.outputs.filename }}"
+          echo "Filename: ${{ steps.download.outputs.filename }}"
           echo "Version: ${{ steps.download.outputs.version }}"
-          echo "Architecture: ${{ steps.download.outputs.arch }}"
-          echo "DPI: ${{ steps.download.outputs.dpi }}"
           echo "Signature: ${{ steps.download.outputs.signature }}"
           echo "Date: ${{ steps.download.outputs.date }}"
-          echo "Minimum SDK: ${{ steps.download.outputs.minSdk }}"
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: fruit-ninja-1.6.1
